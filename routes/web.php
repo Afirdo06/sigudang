@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LogController;
+use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -39,5 +40,14 @@ Route::middleware(['auth', 'role'])->group(function () {
         Route::post('/pengguna/{user}/password', [UserController::class, 'resetPassword'])->name('users.password');
         Route::delete('/pengguna/{user}', [UserController::class, 'destroy'])->name('users.destroy');
         Route::post('/pengguna/{id}/pulihkan', [UserController::class, 'restore'])->name('users.restore');
+
+        Route::get('/bahan', [MaterialController::class, 'index'])->name('materials.index');
+        Route::get('/bahan/baru', [MaterialController::class, 'create'])->name('materials.create');
+        Route::post('/bahan', [MaterialController::class, 'store'])->name('materials.store');
+        Route::get('/bahan/terhapus', [MaterialController::class, 'trashed'])->name('materials.trashed');
+        Route::get('/bahan/{material}/edit', [MaterialController::class, 'edit'])->name('materials.edit');
+        Route::put('/bahan/{material}', [MaterialController::class, 'update'])->name('materials.update');
+        Route::delete('/bahan/{material}', [MaterialController::class, 'destroy'])->name('materials.destroy');
+        Route::post('/bahan/{id}/pulihkan', [MaterialController::class, 'restore'])->name('materials.restore');
     });
 });

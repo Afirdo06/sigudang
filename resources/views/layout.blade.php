@@ -29,6 +29,7 @@
             <a href="{{ route('logs') }}" @class(['active' => request()->routeIs('logs')])>Log Aktivitas</a>
         @endif
         @if (auth()->user()->role === 'admin')
+            <a href="{{ route('materials.index') }}" @class(['active' => request()->routeIs('materials.*')])>Bahan</a>
             <a href="{{ route('users.index') }}" @class(['active' => request()->routeIs('users.*')])>Pengguna</a>
         @endif
     </nav>

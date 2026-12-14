@@ -76,7 +76,7 @@ class GudangTest extends TestCase
     {
         $this->actingAs($this->user('staf'))->get('/pengguna')->assertForbidden();
         $this->actingAs($this->user('staf'))->get('/log')->assertForbidden();
-        $this->actingAs($this->user('manajer'))->get('/bahan')->assertNotFound();
+        $this->actingAs($this->user('manajer'))->get('/bahan')->assertForbidden();
 
         $this->input('masuk', 10);
         $id = StockTransaction::first()->id;
