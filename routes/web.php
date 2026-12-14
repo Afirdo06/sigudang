@@ -27,5 +27,5 @@ Route::middleware(['auth', 'role'])->group(function () {
         Route::post('/transaksi/{transaction}/tolak', [TransactionController::class, 'reject'])->name('transactions.reject');
     });
 
-    Route::get('/log', LogController::class)->middleware('role:manajer')->name('logs');
+    Route::get('/log', LogController::class)->middleware('role:manajer,admin')->name('logs');
 });

@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder
     /** Akun dan data DUMMY untuk percobaan di laptop. Jangan dipakai di server. */
     public function run(): void
     {
-        foreach (['manajer' => 'Manajer Gudang', 'staf' => 'Staf Gudang'] as $role => $name) {
+        foreach (['admin' => 'Admin Sistem', 'manajer' => 'Manajer Gudang', 'staf' => 'Staf Gudang'] as $role => $name) {
             User::firstOrCreate(
                 ['email' => "{$role}@gudang.test"],
                 ['name' => $name, 'role' => $role, 'password' => 'password123'],

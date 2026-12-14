@@ -62,6 +62,7 @@ class GudangTest extends TestCase
         $pages = [
             'staf' => ['/', '/transaksi', '/transaksi/masuk/baru', '/transaksi/keluar/baru'],
             'manajer' => ['/', '/transaksi', '/log'],
+            'admin' => ['/', '/transaksi', '/log'],
         ];
 
         foreach ($pages as $role => $urls) {

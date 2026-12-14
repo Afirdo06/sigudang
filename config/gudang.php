@@ -2,5 +2,5 @@
 
 return [
     'plants' => ['Cikarang', 'Gresik', 'Medan', 'Cibitung'],
-    'roles' =>['manajer' => 'Manajer', 'staf' => 'Staf Gudang'],
+    'roles' => ['admin' => 'Admin', 'manajer' => 'Manajer', 'staf' => 'Staf Gudang'],
 ];

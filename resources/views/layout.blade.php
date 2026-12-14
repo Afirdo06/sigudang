@@ -25,7 +25,7 @@
             <a href="{{ route('transactions.create', 'masuk') }}" @class(['active' => request()->is('transaksi/masuk/baru')])>Bahan Masuk</a>
             <a href="{{ route('transactions.create', 'keluar') }}" @class(['active' => request()->is('transaksi/keluar/baru')])>Bahan Keluar</a>
         @endif
-        @if (auth()->user()->hasRole('manajer'))
+        @if (auth()->user()->hasRole('manajer', 'admin'))
             <a href="{{ route('logs') }}" @class(['active' => request()->routeIs('logs')])>Log Aktivitas</a>
         @endif
     </nav>
