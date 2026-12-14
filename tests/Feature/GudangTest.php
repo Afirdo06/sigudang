@@ -40,6 +40,28 @@ class GudangTest extends TestCase
         return $this->actingAs($this->user('manajer'))->post("/transaksi/{$t->id}/setujui");
     }
 
+    public function test_admin_tidak_bisa_input_atau_menyetujui_transaksi(): void
+    {
+        $admin = $this->user('admin');
+
+        $this->actingAs($admin)->get('/transaksi/masuk/baru')->assertForbidden();
+        $this->actingAs($admin)->post('/transaksi', [
+            'type' => 'masuk',
+            'material_id' => Material::first()->id,
+            'plant' => 'Cikarang',
+            'quantity' => 10,
+            'date' => now()->toDateString(),
+            'party' => 'Uji',
+        ])->assertForbidden();
+
+        $this->input('masuk', 10);
+        $t = StockTransaction::firstOrFail();
+
+        $this->actingAs($admin)->post("/transaksi/{$t->id}/setujui")->assertForbidden();
+        $this->actingAs($admin)->post("/transaksi/{$t->id}/tolak", ['reject_reason' => 'x'])->assertForbidden();
+        $this->assertSame('menunggu', $t->fresh()->status);
+    }
+
     public function test_tamu_diarahkan_ke_login(): void
     {
         $this->get('/')->assertRedirect('/login');

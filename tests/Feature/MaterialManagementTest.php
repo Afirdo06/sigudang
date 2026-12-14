@@ -36,6 +36,34 @@ class MaterialManagementTest extends TestCase
         }
     }
 
+    public function test_non_admin_tidak_bisa_mengubah_bahan(): void
+    {
+        $material = Material::firstOrFail();
+
+        foreach (['staf', 'manajer'] as $role) {
+            $actor = User::where('role', $role)->firstOrFail();
+
+            $this->actingAs($actor)->get('/bahan/baru')->assertForbidden();
+            $this->actingAs($actor)->post('/bahan', [
+                'code' => 'BHN-999',
+                'name' => 'Palsu',
+                'unit' => 'kg',
+                'min_stock' => 1,
+            ])->assertForbidden();
+            $this->actingAs($actor)->put("/bahan/{$material->id}", [
+                'code' => $material->code,
+                'name' => 'Diubah',
+                'unit' => 'kg',
+                'min_stock' => 1,
+            ])->assertForbidden();
+            $this->actingAs($actor)->delete("/bahan/{$material->id}")->assertForbidden();
+            $this->actingAs($actor)->post("/bahan/{$material->id}/pulihkan")->assertForbidden();
+        }
+
+        $this->assertDatabaseMissing('materials', ['code' => 'BHN-999']);
+        $this->assertNotSoftDeleted('materials', ['id' => $material->id]);
+    }
+
     public function test_admin_bisa_menambah_bahan(): void
     {
         $admin = $this->admin();

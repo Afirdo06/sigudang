@@ -61,7 +61,9 @@ class ImportAccounts extends Command
             }
 
             // Akun impor yang sudah tidak memenuhi syarat dinonaktifkan
-            User::whereNotNull('department')
+            // Role yang sudah diatur admin (manajer/admin) tidak ikut dinonaktifkan
+            User::where('role', 'staf')
+                ->whereNotNull('department')
                 ->whereNotIn('email', array_keys($accounts))
                 ->update(['is_active' => false]);
         });

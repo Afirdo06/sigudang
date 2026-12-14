@@ -33,6 +33,33 @@ class UserManagementTest extends TestCase
         }
     }
 
+    public function test_non_admin_tidak_bisa_mengubah_pengguna(): void
+    {
+        $admin = $this->admin();
+        $staf = User::where('role', 'staf')->firstOrFail();
+
+        foreach (['staf', 'manajer'] as $role) {
+            $actor = User::where('role', $role)->firstOrFail();
+
+            $this->actingAs($actor)->put("/pengguna/{$admin->id}", [
+                'name' => 'Diretas',
+                'email' => 'diretas@uji.test',
+                'role' => 'admin',
+            ])->assertForbidden();
+            $this->actingAs($actor)->post("/pengguna/{$staf->id}/status")->assertForbidden();
+            $this->actingAs($actor)->post("/pengguna/{$staf->id}/password", [
+                'password' => 'passwordbaru',
+                'password_confirmation' => 'passwordbaru',
+            ])->assertForbidden();
+            $this->actingAs($actor)->delete("/pengguna/{$staf->id}")->assertForbidden();
+            $this->actingAs($actor)->post("/pengguna/{$staf->id}/pulihkan")->assertForbidden();
+        }
+
+        $this->assertSame('admin', $admin->fresh()->role);
+        $this->assertTrue($staf->fresh()->is_active);
+        $this->assertNotSoftDeleted('users', ['id' => $staf->id]);
+    }
+
     public function test_admin_bisa_mencari_dan_memfilter_pengguna(): void
     {
         $admin = $this->admin();
