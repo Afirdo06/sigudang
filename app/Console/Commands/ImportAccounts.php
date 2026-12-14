@@ -50,7 +50,7 @@ class ImportAccounts extends Command
                     'updated_at' => now(),
                 ];
 
-                if (User::where('email', $email)->exists()) {
+                if (DB::table('users')->where('email', $email)->exists()) {
                     // Role dan status yang sudah diatur admin tidak ditimpa
                     DB::table('users')->where('email', $email)->update($data);
                 } else {

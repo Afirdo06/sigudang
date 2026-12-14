@@ -59,7 +59,7 @@ class ImportAccountsTest extends TestCase
 
     public function test_akun_tidak_bisa_dibuat_dari_aplikasi(): void
     {
-        $this->post('/pengguna', ['email' => 'x@uji.test'])->assertNotFound();
+        $this->post('/pengguna', ['email' => 'x@uji.test'])->assertStatus(405);
         $this->get('/register')->assertNotFound();
     }
 }

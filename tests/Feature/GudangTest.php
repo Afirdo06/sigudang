@@ -74,7 +74,7 @@ class GudangTest extends TestCase
 
     public function test_akses_dibatasi_per_role(): void
     {
-        $this->actingAs($this->user('staf'))->get('/pengguna')->assertNotFound();
+        $this->actingAs($this->user('staf'))->get('/pengguna')->assertForbidden();
         $this->actingAs($this->user('staf'))->get('/log')->assertForbidden();
         $this->actingAs($this->user('manajer'))->get('/bahan')->assertNotFound();
 
