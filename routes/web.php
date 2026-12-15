@@ -8,6 +8,8 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/sso-login', App\Http\Controllers\SsoController::class)->middleware('throttle:20,1')->name('sso.login');
+
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'login')->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');

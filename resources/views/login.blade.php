@@ -11,5 +11,8 @@
         <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
         <button>Login</button>
     </form>
+    @if (config('gudang.sso_url'))
+        <p style="margin-top:12px"><a href="{{ config('gudang.sso_url') }}">Login lewat SSO</a></p>
+    @endif
 </div>
 @endsection
