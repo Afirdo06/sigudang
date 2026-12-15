@@ -28,6 +28,9 @@
                 </div>
                 <button class="btn btn-primary btn-lg w-100">Login</button>
             </form>
+            @if (config('gudang.sso_url'))
+                <div class="text-center mt-3"><a href="{{ config('gudang.sso_url') }}" class="btn btn-outline-primary w-100">Login lewat SSO</a></div>
+            @endif
         </div>
     </div>
 </div>
