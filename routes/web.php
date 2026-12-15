@@ -11,7 +11,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/sso-login', App\Http\Controllers\SsoController::class)->middleware('throttle:20,1')->name('sso.login');
 
 Route::middleware('guest')->group(function () {
-    Route::view('/login', 'login')->name('login');
+    Route::get('/login', function () {
+        // Mode SSO_ONLY: langsung ke halaman SSO perusahaan, kecuali ada pesan gagal SSO (hindari loop)
+        if (config('gudang.sso_only') && config('gudang.sso_url') && ! session()->has('errors')) {
+            return redirect()->away(config('gudang.sso_url'));
+        }
+
+        return view('login');
+    })->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 });
 

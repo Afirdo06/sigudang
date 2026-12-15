@@ -61,7 +61,14 @@ class SsoLoginTest extends TestCase
     {
         config(['gudang.sso_only' => true, 'gudang.sso_url' => 'http://sso.test']);
 
-        $this->get('/login')->assertOk()
+        // Buka Gudang tanpa login: langsung dibawa ke SSO perusahaan
+        $this->get('/login')->assertRedirect('http://sso.test');
+        $this->get('/')->assertRedirect('/login');
+
+        // Jika SSO gagal, halaman login tampil dengan pesan (tidak berputar ke SSO)
+        $this->get('/sso-login?token=ngawur')->assertRedirect('/login');
+        $this->followingRedirects()->get('/sso-login?token=ngawur')
+            ->assertOk()
             ->assertSee('Login lewat SSO')
             ->assertDontSee('name="password"', false);
 
