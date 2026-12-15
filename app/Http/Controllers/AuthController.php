@@ -10,6 +10,10 @@ class AuthController extends Controller
 {
     public function login(Request $request)
     {
+        if (config('gudang.sso_only')) {
+            return redirect()->route('login')->withErrors(['sso' => 'Login hanya lewat SSO.']);
+        }
+
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],

@@ -57,6 +57,22 @@ class SsoLoginTest extends TestCase
         }
     }
 
+    public function test_mode_hanya_sso_mematikan_login_password(): void
+    {
+        config(['gudang.sso_only' => true, 'gudang.sso_url' => 'http://sso.test']);
+
+        $this->get('/login')->assertOk()
+            ->assertSee('Login lewat SSO')
+            ->assertDontSee('name="password"', false);
+
+        $this->post('/login', ['email' => 'staf@gudang.test', 'password' => 'password123'])
+            ->assertRedirect('/login')->assertSessionHasErrors('sso');
+        $this->assertGuest();
+
+        $this->get($this->url())->assertRedirect('/');
+        $this->assertAuthenticated();
+    }
+
     public function test_mati_jika_kunci_kosong(): void
     {
         config(['gudang.sso_key' => null]);
