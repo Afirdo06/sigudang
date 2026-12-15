@@ -1,19 +1,33 @@
 @extends('layout')
 @section('title', 'Tambah Bahan')
 @section('content')
-<h1>Tambah Bahan</h1>
-<p><a href="{{ route('materials.index') }}">&laquo; Kembali ke daftar bahan</a></p>
+<h1 class="page-title">Tambah Bahan</h1>
+<a class="btn btn-link ps-0 mb-2" href="{{ route('materials.index') }}">&laquo; Kembali ke daftar bahan</a>
 
-<form class="panel" method="post" action="{{ route('materials.store') }}">
-    @csrf
-    <div class="grid">
-        <label>Kode <input name="code" value="{{ old('code') }}" maxlength="30" required></label>
-        <label>Nama Bahan <input name="name" value="{{ old('name') }}" required></label>
-        <label>Satuan <input name="unit" value="{{ old('unit') }}" maxlength="20" required></label>
-        <label>Min. Stok <input type="number" name="min_stock" step="0.01" min="0" value="{{ old('min_stock', 0) }}" required></label>
+<form class="card shadow-sm" method="post" action="{{ route('materials.store') }}">
+    @csrf 
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <label for="code" class="form-label">Kode</label>
+                <input id="code" name="code" class="form-control" value="{{ old('code') }}" maxlength="30" required>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-5">
+                <label for="name" class="form-label">Nama Bahan</label>
+                <input id="name" name="name" class="form-control" value="{{ old('name') }}" required>
+            </div>
+            <div class="col-6 col-lg-2">
+                <label for="unit" class="form-label">Satuan</label>
+                <input id="unit" name="unit" class="form-control" value="{{ old('unit') }}" maxlength="20" required>
+            </div>
+            <div class="col-6 col-lg-2">
+                <label for="min_stock" class="form-label">Min. Stok</label>
+                <input id="min_stock" type="number" name="min_stock" class="form-control" step="0.01" min="0" value="{{ old('min_stock', 0) }}" required>
+            </div>
+        </div>
     </div>
-    <div class="actions">
-        <button>Simpan</button>
+    <div class="card-footer bg-transparent d-flex align-items-center gap-3">
+        <button class="btn btn-primary px-4">Simpan</button>
         <a href="{{ route('materials.index') }}">Batal</a>
     </div>
 </form>

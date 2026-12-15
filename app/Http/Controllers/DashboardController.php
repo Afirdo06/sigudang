@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\Material;
 use App\Models\StockTransaction;
 use Illuminate\Http\Request;
@@ -28,6 +29,13 @@ class DashboardController extends Controller
             ->when($request->user()->role === 'staf', fn ($q) => $q->where('user_id', $request->user()->id))
             ->count();
 
-        return view('dashboard', compact('plants', 'stocks', 'pending'));
+        $recentLogs = ActivityLog::with('user')
+            ->whereNotIn('action', ['login', 'logout'])
+            ->when($request->user()->role === 'staf', fn ($q) => $q->where('user_id', $request->user()->id))
+            ->latest('id')
+            ->limit(5)
+            ->get();
+
+        return view('dashboard', compact('plants', 'stocks', 'pending', 'recentLogs'));
     }
 }

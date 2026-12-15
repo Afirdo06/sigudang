@@ -134,7 +134,8 @@ class MaterialManagementTest extends TestCase
 
         $this->assertSoftDeleted('materials', ['id' => $material->id]);
         $this->actingAs($admin)->get('/bahan')->assertDontSee($material->name);
-        $this->actingAs($admin)->get('/')->assertDontSee($material->name);
+        // Nama bahan boleh tetap muncul di Aktivitas Terbaru, tapi tidak di daftar stok.
+        $this->actingAs($admin)->get('/')->assertViewHas('stocks', fn ($stocks) => $stocks->doesntContain(fn ($row) => $row['material']->id === $material->id));
         $this->actingAs($admin)->get('/transaksi')->assertSee($material->name);
         $this->assertSame($material->name, $transaction->fresh()->material->name);
         $this->actingAs($admin)->get('/bahan/terhapus')->assertSee($material->name);
