@@ -149,8 +149,8 @@
     @endforeach
 </ul>
 
-{{-- Tabel untuk layar sedang ke atas --}}
-<div class="table-card d-none d-md-block">
+{{-- Tabel untuk layar lebar (xl ke atas); kolomnya banyak sehingga tablet memakai kartu --}}
+<div class="table-card d-none d-xl-block">
     <div class="table-responsive">
         <table class="table table-hover align-middle">
             <thead>
@@ -182,10 +182,11 @@
     </div>
 </div>
 
-{{-- Kartu untuk layar HP --}}
-<div class="d-md-none">
+{{-- Kartu untuk HP dan tablet: satu kolom di HP, dua kolom di tablet --}}
+<div class="d-xl-none row g-2">
     @forelse ($transactions as $t)
-        <div class="card mb-2">
+        <div class="col-12 col-md-6">
+        <div class="card h-100">
             <div class="card-body p-3">
                 <div class="d-flex justify-content-between align-items-start gap-2">
                     <div>
@@ -207,8 +208,9 @@
                 @include('transactions._status', ['t' => $t])
             </div>
         </div>
+        </div>
     @empty
-        <div class="card"><div class="card-body text-center text-body-secondary">Tidak ada data transaksi yang cocok dengan filter.</div></div>
+        <div class="col-12"><div class="card"><div class="card-body text-center text-body-secondary">Tidak ada data transaksi yang cocok dengan filter.</div></div></div>
     @endforelse
 </div>
 
