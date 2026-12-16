@@ -20,6 +20,15 @@ Repo ini berisi dua aplikasi yang dipakai bersama:
 - Akun tidak bisa didaftarkan sendiri.
 - Role diatur di Gudang. SSO hanya mengirim email, dan Gudang mencocokkannya dengan akun yang ada.
 
+## Laporan & Ekspor Transaksi (PDF / Excel)
+Menu **Transaksi** (`/transaksi`) dilengkapi filter laporan menyeluruh dan ekspor dokumen sesuai filter aktif:
+- **Filter Lengkap**: pencarian kata kunci (ID, kode/nama bahan, supplier/tujuan, nomor batch, keterangan, nama penginput), rentang tanggal (`Dari Tanggal` s/d `Sampai Tanggal`), jenis (`Bahan Masuk` / `Bahan Keluar`), plant, bahan baku, status (`Menunggu` / `Disetujui` / `Ditolak`), serta filter pengguna penginput (untuk Manajer & Admin; Staf otomatis hanya melihat dan mengekspor transaksinya sendiri).
+- **Ringkasan Laporan**: kartu ringkasan total transaksi, total kuantitas masuk, total kuantitas keluar, dan jumlah transaksi menunggu yang otomatis mengikuti filter aktif.
+- **Export PDF & Excel**:
+  - **Export PDF** (`/transaksi/export/pdf`): menghasilkan laporan PDF ukuran A4 Landscape lengkap dengan kop PT Dunia Kimia Jaya, info filter aktif, ringkasan kuantitas, dan rincian persetujuan.
+  - **Export Excel** (`/transaksi/export/excel`): menghasilkan file spreadsheet `.xlsx` siap olah dengan header tabel, info filter aktif, format angka, dan lebar kolom otomatis.
+  - Setiap aktivitas ekspor laporan otomatis dicatat ke dalam **Log Aktivitas**.
+
 ## Menjalankan (Gudang + SSO sekaligus)
 Syarat: PHP 8.2 atau lebih baru, Composer, dan MySQL yang menyala (Laragon sudah cukup). Jalankan di PowerShell:
 

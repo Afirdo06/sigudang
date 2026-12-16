@@ -50,7 +50,7 @@ foreach ($app in @($root, $sso)) {
 }
 
 Step 'Memasang dependensi Gudang'
-Invoke-In $root { composer install --no-interaction --no-progress --prefer-dist } "composer install Gudang gagal"
+Invoke-In $root { composer install --no-interaction --no-progress --prefer-dist --ignore-platform-req=ext-zip } "composer install Gudang gagal"
 Step 'Memasang dependensi SSO'
 Invoke-In $sso { composer install --no-interaction --no-progress --prefer-dist } "composer install SSO gagal"
 
