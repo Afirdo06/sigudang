@@ -40,6 +40,28 @@ class GudangTest extends TestCase
         return $this->actingAs($this->user('manajer'))->post("/transaksi/{$t->id}/setujui");
     }
 
+    public function test_admin_tidak_bisa_input_atau_menyetujui_transaksi(): void
+    {
+        $admin = $this->user('admin');
+
+        $this->actingAs($admin)->get('/transaksi/masuk/baru')->assertForbidden();
+        $this->actingAs($admin)->post('/transaksi', [
+            'type' => 'masuk',
+            'material_id' => Material::first()->id,
+            'plant' => 'Cikarang',
+            'quantity' => 10,
+            'date' => now()->toDateString(),
+            'party' => 'Uji',
+        ])->assertForbidden();
+
+        $this->input('masuk', 10);
+        $t = StockTransaction::firstOrFail();
+
+        $this->actingAs($admin)->post("/transaksi/{$t->id}/setujui")->assertForbidden();
+        $this->actingAs($admin)->post("/transaksi/{$t->id}/tolak", ['reject_reason' => 'x'])->assertForbidden();
+        $this->assertSame('menunggu', $t->fresh()->status);
+    }
+
     public function test_tamu_diarahkan_ke_login(): void
     {
         $this->get('/')->assertRedirect('/login');
@@ -62,6 +84,7 @@ class GudangTest extends TestCase
         $pages = [
             'staf' => ['/', '/transaksi', '/transaksi/masuk/baru', '/transaksi/keluar/baru'],
             'manajer' => ['/', '/transaksi', '/log'],
+            'admin' => ['/', '/transaksi', '/log'],
         ];
 
         foreach ($pages as $role => $urls) {
@@ -73,9 +96,9 @@ class GudangTest extends TestCase
 
     public function test_akses_dibatasi_per_role(): void
     {
-        $this->actingAs($this->user('staf'))->get('/pengguna')->assertNotFound();
+        $this->actingAs($this->user('staf'))->get('/pengguna')->assertForbidden();
         $this->actingAs($this->user('staf'))->get('/log')->assertForbidden();
-        $this->actingAs($this->user('manajer'))->get('/bahan')->assertNotFound();
+        $this->actingAs($this->user('manajer'))->get('/bahan')->assertForbidden();
 
         $this->input('masuk', 10);
         $id = StockTransaction::first()->id;

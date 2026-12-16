@@ -1,6 +1,6 @@
 @if (session('status'))
-    <p class="notice ok">{{ session('status') }}</p>
+    <div class="alert alert-success" role="alert">{{ session('status') }}</div>
 @endif
 @if ($errors->any())
-    <div class="notice error">@foreach ($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div>
+    <div class="alert alert-danger" role="alert">@foreach ($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div>
 @endif

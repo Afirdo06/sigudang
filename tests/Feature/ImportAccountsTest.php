@@ -57,9 +57,37 @@ class ImportAccountsTest extends TestCase
         $this->assertSame('manajer', User::where('email', 'budi@uji.test')->value('role'));
     }
 
+    public function test_role_dari_admin_tidak_dinonaktifkan_saat_impor_ulang(): void
+    {
+        $file = $this->dump();
+        $this->artisan('gudang:impor-akun', ['file' => $file]);
+
+        $manajer = User::create([
+            'name' => 'Manajer Gudang',
+            'email' => 'manajer@uji.test',
+            'password' => 'rahasia-uji',
+            'role' => 'manajer',
+            'is_active' => true,
+            'department' => 'Logistic',
+        ]);
+        $stafLama = User::create([
+            'name' => 'Staf Lama',
+            'email' => 'lama@uji.test',
+            'password' => 'rahasia-uji',
+            'role' => 'staf',
+            'is_active' => true,
+            'department' => 'Logistic',
+        ]);
+
+        $this->artisan('gudang:impor-akun', ['file' => $file])->assertSuccessful();
+
+        $this->assertTrue($manajer->fresh()->is_active);
+        $this->assertFalse($stafLama->fresh()->is_active);
+    }
+
     public function test_akun_tidak_bisa_dibuat_dari_aplikasi(): void
     {
-        $this->post('/pengguna', ['email' => 'x@uji.test'])->assertNotFound();
+        $this->post('/pengguna', ['email' => 'x@uji.test'])->assertStatus(405);
         $this->get('/register')->assertNotFound();
     }
 }

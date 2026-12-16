@@ -1,0 +1,23 @@
+{
+    "name": "lokal/sso-dkj",
+    "description": "Salinan SSO untuk uji coba di laptop. composer.json disusun ulang karena tidak ada di zip.",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.64",
+        "laravel/sanctum": "^4.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ]
+    }
+}
