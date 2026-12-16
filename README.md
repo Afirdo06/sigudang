@@ -35,7 +35,6 @@ Syarat: PHP 8.2 atau lebih baru, Composer, dan MySQL yang menyala (Laragon sudah
 ```powershell
 git clone https://github.com/Afirdo06/sigudang.git
 cd sigudang
-git checkout fitur/sso-bootstrap   # sampai branch ini digabung ke main
 .\setup.ps1
 .\jalankan.ps1
 ```
