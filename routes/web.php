@@ -26,6 +26,8 @@ Route::middleware(['auth', 'role'])->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/transaksi', [TransactionController::class, 'index'])->name('transactions.index');
+    Route::get('/transaksi/export/{format}', [TransactionController::class, 'export'])
+        ->whereIn('format', ['pdf', 'excel'])->name('transactions.export');
 
     Route::middleware('role:staf')->group(function () {
         Route::get('/transaksi/{type}/baru', [TransactionController::class, 'create'])
